@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SavoryBites | Culinary Excellence</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ff4a57;
+            --primary-dark: #e03e4a;
+            --secondary: #2c3e50;
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --text-muted: #777777;
+            --shadow: 0 5px 15px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary);
+        }
+
+        .cta-btn {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 10px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .cta-btn:hover {
+            background-color: transparent;
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Hero Section */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        #home h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            animation: fadeInDown 1s ease;
+        }
+
+        #home p {
+            font-size: 1.25rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            animation: fadeInUp 1s ease;
+        }
+
+        /* Sections General */
+        section {
+            padding: 80px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        #about {
+            background-color: var(--light-bg);
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-img {
+            flex: 1 1 400px;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-text {
+            flex: 1 1 400px;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-muted);
+        }
+
+        /* Menu Section */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            margin: 0 10px;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 25px;
+        }
+
+        .menu-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .menu-meta h3 {
+            font-size: 1.3rem;
+            color: var(--secondary);
+        }
+
+        .menu-price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .menu-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: var(--light-bg);
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1 1 400px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .info-item .icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 15px;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 74, 87, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .contact-form form {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .submit-btn {
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: var(--white);
+            text-align: center;
+            padding: 30px;
+            font-size: 0.95rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 5%;
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul {
+                margin-bottom: 10px;
+            }
+            nav ul li {
+                margin: 0 15px;
+            }
+            #home h1 {
+                font-size: 2.5rem;
+            }
+            section {
+                padding: 60px 5%;
+            }
+            #about {
+                flex-direction: column-reverse;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#home" class="logo">Savory<span>Bites</span></a>
+        <nav>
+            <ul>
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="#contact" class="cta-btn">Book a Table</a>
+    </header>
+
+    <section id="home">
+        <h1>Experience Flavors Beyond Boundaries</h1>
+        <p>Crafted by passionate chefs utilizing freshest organic ingredients to deliver an exquisite culinary adventure directly to your table.</p>
+        <a href="#menu" class="cta-btn" style="padding: 15px 40px; font-size: 1.1rem;">Explore Menu</a>
+    </section>
+
+    <section id="about">
+        <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Our Restaurant Kitchen">
+        </div>
+        <div class="about-text">
+            <h3>Our Culinary Journey</h3>
+            <p>Founded in 2015, SavoryBites began as a small family-owned bistro with a grand vision: bringing world-class gastronomy paired with exceptional local freshness to our community.</p>
+            <p>Our kitchen is a playground where tradition meets contemporary innovation. We source exclusively from sustainable regional farms to guarantee that every bite tells an authenticated story of premium craft and passion.</p>
+        </div>
+    </section>
+
+    <section id="menu">
+        <div class="section-title">
+            <h2>Our Signature Menu</h2>
+        </div>
+        
+        <div class="menu-tabs">
+            <button class="tab-btn active" onclick="filterMenu('all')">All Dishes</button>
+            <button class="tab-btn" onclick="filterMenu('mains')">Mains</button>
+            <button class="tab-btn" onclick="filterMenu('desserts')">Desserts</button>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item" data-category="mains">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Dry Aged Ribeye Steak">
+                <div class="menu-info">
+                    <div class="menu-meta">
+                        <h3>Ribeye Steak</h3>
+                        <span class="menu-price">$34</span>
+                    </div>
+                    <p>Dry-aged premium beef served with rosemary-infused garlic butter, truffle fries, and grilled asparagus.</p>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="mains">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" alt="Artisan Truffle Pizza">
+                <div class="menu-info">
+                    <div class="menu-meta">
+                        <h3>Truffle Pizza</h3>
+                        <span class="menu-price">$22</span>
+                    </div>
+                    <p>Wild mushrooms, authentic buffalo mozzarella, arugula, and rich white truffle oil over hand-stretched sourdough.</p>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="desserts">
+                <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80" alt="Chocolate Fondant">
+                <div class="menu-info">
+                    <div class="menu-meta">
+                        <h3>Lava Cake</h3>
+                        <span class="menu-price">$12</span>
+                    </div>
+                    <p>Warm decadent dark chocolate cake featuring a molten core, paired perfectly with Madagascan vanilla bean gelato.</p>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="mains">
+                <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=600&q=80" alt="Pan-Seared Salmon">
+                <div class="menu-info">
+                    <div class="menu-meta">
+                        <h3>Pan-Seared Salmon</h3>
+                        <span class="menu-price">$28</span>
+                    </div>
+                    <p>Crispy skin Atlantic salmon accompanied by saffron quinoa, sweet pea purée, and a bright citrus glaze.</p>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="desserts">
+                <img src="https://images.unsplash.com/photo-1511018556340-d16986a1c194?auto=format&fit=crop&w=600&q=80" alt="Classic Tiramisu">
+                <div class="menu-info">
+                    <div class="menu-meta">
+                        <h3>Classic Tiramisu</h3>
+                        <span class="menu-price">$11</span>
+                    </div>
+                    <p>House-baked ladyfingers soaked in premium espresso and dark rum layers, whipped with cloud-like mascarpone.</p>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="mains">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80" alt="Gourmet Harvest Salad">
+                <div class="menu-info">
+                    <div class="menu-meta">
+                        <h3>Harvest Salad</h3>
+                        <span class="menu-price">$16</span>
+                    </div>
+                    <p>Organic dynamic greens, crisp heirloom apples, candied walnuts, goat cheese, drizzled with sweet balsamic dressing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-title">
+            <h2>Connect With Us</h2>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Visit Our Location</h3>
+                <p style="margin-bottom: 30px; color: var(--text-muted);">We look forward to hosting you for an unforgettable meal. Reach out or stop by anytime.</p>
+                
+                <div class="info-item">
+                    <div class="icon">📍</div>
+                    <div>
+                        <strong>Address</strong>
+                        <p>123 Gourmet Boulevard, Food District, NY</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon">📞</div>
+                    <div>
+                        <strong>Reservations</strong>
+                        <p>+1 (555) 234-5678</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon">✉️</div>
+                    <div>
+                        <strong>Email Address</strong>
+                        <p>hello@savorybites.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form id="resForm" onsubmit="handleReserve(event)">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" placeholder="Number of Guests" min="1" max="20" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Special Requests (Optional)" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Reservation</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 SavoryBites Restaurant. Crafted for culinary perfection.</p>
+    </footer>
+
+    <script>
+        // Interactive Dynamic Menu Filtering
+        function filterMenu(category) {
+            const items = document.querySelectorAll('.menu-item');
+            const buttons = document.querySelectorAll('.tab-btn');
+            
+            // Update Active Class on Clicked Tab
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.textContent.toLowerCase().includes(category) || (category === 'all' && btn.textContent.toLowerCase().includes('all'))) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Display / Hide Elements based on active tags
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Active Navigation Highlight on Scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav ul li a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 120) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Simple form validation handler alerts
+        function handleReserve(event) {
+            event.preventDefault();
+            alert('Thank you for choosing SavoryBites! Your reservation request has been received. We will email confirmation details shortly.');
+            document.getElementById('resForm').reset();
+        }
+    </script>
+</body>
+</html>
